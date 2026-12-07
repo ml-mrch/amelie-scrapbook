@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Ai cũng đọc và viết thêm trang được, nhưng không ai sửa hay xoá trang của người khác.
+// Amelie xoá trang (nếu cần) trong Firebase Console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /entries/{entryId} {
+      allow read: if true;
+
+      // Thư thường: message (+ tối đa 3 ảnh). Thư khóa: chỉ có bản mã hóa sealed/salt/iv, không có chữ hay ảnh đọc được.
+      allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'photos', 'sealed', 'salt', 'iv', 'style', 'ink', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'style', 'ink', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.style in ['stamp', 'lace', 'stars', 'burst', 'horses']
+        && request.resource.data.ink in ['black', 'red', 'pink', 'blue']
+        && request.resource.data.createdAt == request.time
+        && ((request.resource.data.keys().hasAll(['message'])
+              && !request.resource.data.keys().hasAny(['sealed', 'salt', 'iv'])
+              && request.resource.data.message is string
+              && request.resource.data.message.size() > 0
+              && (!('photos' in request.resource.data)
+                  || (request.resource.data.photos is list
+                      && request.resource.data.photos.size() <= 3
+                      && (request.resource.data.photos.size() < 1 || (request.resource.data.photos[0] is string && request.resource.data.photos[0].matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')))
+                      && (request.resource.data.photos.size() < 2 || (request.resource.data.photos[1] is string && request.resource.data.photos[1].matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')))
+                      && (request.resource.data.photos.size() < 3 || (request.resource.data.photos[2] is string && request.resource.data.photos[2].matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))))))
+          || (request.resource.data.keys().hasAll(['sealed', 'salt', 'iv'])
+              && !request.resource.data.keys().hasAny(['message', 'photos'])
+              && request.resource.data.sealed is string
+              && request.resource.data.sealed.size() > 0
+              && request.resource.data.salt is string
+              && request.resource.data.salt.size() <= 64
+              && request.resource.data.iv is string
+              && request.resource.data.iv.size() <= 64));
+
+      allow update, delete: if false;
+    }
+  }
+}

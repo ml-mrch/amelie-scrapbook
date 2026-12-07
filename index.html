@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scrapbook của Amelie</title>
+  <meta name="description" content="Hãy viết vào sổ cho tui trước khi hết năm 2026 &lt;3">
+  <meta name="theme-color" content="#FDFDFD">
+  <meta property="og:title" content="Scrapbook của Amelie">
+  <meta property="og:description" content="Hãy viết vào sổ cho tui trước khi hết năm 2026 &lt;3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='4' fill='%238c1428'/%3E%3Crect x='42' y='0' width='7' height='40' fill='%23EF6FA6'/%3E%3Cpath d='M42 40l3.5-5 3.5 5z' fill='%238c1428'/%3E%3C/svg%3E">
+  <script>
+    // Each release writes its number to version.txt. If this page is an older cached copy,
+    // reload it under a new address so the browser fetches the current one.
+    // Phones keep old tabs alive (Safari, Messenger), so check again whenever the tab comes back.
+    (function () {
+      var BUILD = '41';
+      function check() {
+        fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+          v = (v || '').trim();
+          if (!v || v === BUILD) return;
+          var u = new URL(location.href);
+          if (u.searchParams.get('r') === v) return;
+          u.searchParams.set('r', v);
+          location.replace(u.toString());
+        }).catch(function () {});
+      }
+      check();
+      window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600&family=Grape+Nuts&family=Meow+Script&family=Ms+Madi&family=Pinyon+Script&family=Playwrite+VN:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=41">
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
+  <script type="module" src="js/app.js?v=41"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs id="artDefs">
+      <!-- matte raised print: cream ink pressed up out of the paper -->
+      <filter id="raise" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.15" result="b"/>
+        <feDiffuseLighting in="b" surfaceScale="2.4" diffuseConstant="1.22" lighting-color="#ffffff" result="d">
+          <feDistantLight azimuth="235" elevation="58"/>
+        </feDiffuseLighting>
+        <feComposite in="d" in2="SourceAlpha" operator="in" result="dIn"/>
+        <feBlend in="SourceGraphic" in2="dIn" mode="multiply" result="shade"/>
+        <feSpecularLighting in="b" surfaceScale="2.4" specularConstant=".42" specularExponent="26" lighting-color="#fff6ea" result="s">
+          <feDistantLight azimuth="235" elevation="42"/>
+        </feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="sIn"/>
+        <feComposite in="shade" in2="sIn" operator="arithmetic" k2="1" k3=".55" result="lit"/>
+        <feOffset in="SourceAlpha" dx=".9" dy="1.4" result="o"/>
+        <feGaussianBlur in="o" stdDeviation=".9" result="ob"/>
+        <feFlood flood-color="#2c0309" flood-opacity=".5"/>
+        <feComposite in2="ob" operator="in" result="sh"/>
+        <feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/></feMerge>
+      </filter>
+      <!-- blind emboss: same colour as the board, only light and shadow show the relief -->
+      <filter id="blind" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/>
+        <feOffset in="b" dx="-1.3" dy="-1.3" result="hl"/>
+        <feFlood flood-color="#ffffff" flood-opacity=".85"/>
+        <feComposite in2="hl" operator="in" result="hlc"/>
+        <feOffset in="b" dx="1.4" dy="1.7" result="sh"/>
+        <feFlood flood-color="#7A6A4F" flood-opacity=".42"/>
+        <feComposite in2="sh" operator="in" result="shc"/>
+        <feMerge><feMergeNode in="shc"/><feMergeNode in="hlc"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <!-- cream lettering pressed up out of the blue board, with a slightly melted ink edge -->
+      <filter id="fairy" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="w"/>
+        <feGaussianBlur in="w" stdDeviation="1" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="2.2" specularConstant=".55" specularExponent="22" lighting-color="#ffffff" result="s">
+          <feDistantLight azimuth="235" elevation="44"/>
+        </feSpecularLighting>
+        <feComposite in="s" in2="w" operator="in" result="sIn"/>
+        <feComposite in="w" in2="sIn" operator="arithmetic" k2="1" k3=".6" result="lit"/>
+        <feOffset in="w" dx="1.1" dy="1.6" result="o"/>
+        <feGaussianBlur in="o" stdDeviation="1" result="ob"/>
+        <feFlood flood-color="#2b3d6e" flood-opacity=".45"/>
+        <feComposite in2="ob" operator="in" result="sh"/>
+        <feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/></feMerge>
+      </filter>
+      <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B9BFC7"/><stop offset=".7" stop-color="#E3E7EC"/><stop offset="1" stop-color="#7E858F"/>
+      </linearGradient>
+      <!-- puffy chrome: a soft dome lit from the top left, with a crisp highlight and a cast shadow -->
+      <filter id="chrome" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="9" specularConstant="1.5" specularExponent="32" lighting-color="#ffffff" result="s">
+          <feDistantLight azimuth="235" elevation="40"/>
+        </feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="sIn"/>
+        <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.15" lighting-color="#ffffff" result="d">
+          <feDistantLight azimuth="235" elevation="48"/>
+        </feDiffuseLighting>
+        <feComposite in="d" in2="SourceAlpha" operator="in" result="dIn"/>
+        <feBlend in="SourceGraphic" in2="dIn" mode="multiply" result="shade"/>
+        <feComposite in="shade" in2="sIn" operator="arithmetic" k2="1" k3="1" result="lit"/>
+        <feOffset in="SourceAlpha" dx="3" dy="6" result="o"/>
+        <feGaussianBlur in="o" stdDeviation="4" result="ob"/>
+        <feFlood flood-color="#1F2B3B" flood-opacity=".4"/>
+        <feComposite in2="ob" operator="in" result="sh"/>
+        <feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/></feMerge>
+      </filter>
+      <!-- the stamp itself sits a hair above the book cloth -->
+      <filter id="lift" x="-5%" y="-5%" width="110%" height="110%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/>
+        <feOffset dx="1.5" dy="2.5" result="o"/>
+        <feFlood flood-color="#1e0206" flood-opacity=".55"/>
+        <feComposite in2="o" operator="in" result="sh"/>
+        <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <!-- paper grain printed over the stamp -->
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .05  0 0 0 0 .08  0 0 0 .9 -.35"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <!-- gouache edge for the painted starburst -->
+      <filter id="paint" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="g"/>
+        <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.6 1.05" result="ga"/>
+        <feComposite in="d" in2="ga" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="desk">
+    <h1 class="sr-only">Scrapbook cuối năm của Amelie</h1>
+    <div class="sequins" id="sky" aria-hidden="true"></div>
+    <div class="stage" id="stage">
+      <button class="turn turn-prev" id="prevBtn" type="button" aria-label="Trang trước">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
+      </button>
+      <div class="book-wrap" id="bookWrap">
+        <div class="shift" id="shift">
+          <div class="case" aria-hidden="true"></div>
+          <div class="sheets sheets-l" aria-hidden="true"></div>
+          <div class="sheets sheets-r" aria-hidden="true"></div>
+          <div class="spine3d" aria-hidden="true"></div>
+          <div class="headband" aria-hidden="true"></div>
+        </div>
+      </div>
+      <button class="turn turn-next" id="nextBtn" type="button" aria-label="Trang sau">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+      </button>
+    </div>
+
+    <nav class="controls" aria-label="Điều khiển sổ">
+      <button class="text-btn" id="tocBtn" type="button">mục lục</button>
+      <button class="seal-btn" id="writeBtn" type="button">viết vào sổ</button>
+      <button class="text-btn" id="markBtn" type="button">trang đang viết</button>
+    </nav>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Composer: a postcard with an airmail border -->
+  <dialog class="sheet" id="composer" aria-labelledby="composerTitle">
+    <form class="postcard" id="composeForm" novalidate>
+      <div class="postcard-head">
+        <h2 id="composerTitle">Một trang cho Amelie</h2>
+        <div class="pc-stamp" aria-hidden="true"><span>2026</span></div>
+        <button class="icon-btn" type="button" data-close aria-label="Đóng">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+        </button>
+      </div>
+
+      <div class="postcard-body">
+        <div class="pc-write">
+          <label class="field">
+            <span class="field-label">Tên của bạn</span>
+            <input name="name" maxlength="40" autocomplete="nickname" placeholder="Amelie sẽ gọi bạn là…">
+          </label>
+          <label class="field field-grow">
+            <span class="field-label">Viết cho Amelie</span>
+            <textarea name="message" rows="8" placeholder="Một kỷ niệm, một điều chưa kịp nói, một lời chúc cho năm sau…"></textarea>
+            <span class="count" id="count">0 ký tự</span>
+          </label>
+        </div>
+
+        <div class="pc-dress">
+          <div class="photo-field">
+            <input type="file" id="photoInput" accept="image/*" multiple class="sr-only">
+            <label for="photoInput" class="photo-slot" id="photoSlot">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L48,132.69V48ZM48,155.31l52-52,80,80H48ZM208,208H202.63l-36-36,20-20L208,173.38V208ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg>
+              <span>Thêm ảnh</span>
+              <small>tối đa 3 tấm, không bắt buộc</small>
+            </label>
+            <div class="photo-thumbs" id="photoThumbs"></div>
+          </div>
+
+          <fieldset class="choice">
+            <legend>Màu mực</legend>
+            <div class="ink-row">
+              <label class="ink"><input type="radio" name="ink" value="black" checked><span class="ink-dot" style="--c:#2B2D35"></span>Đen</label>
+              <label class="ink"><input type="radio" name="ink" value="red"><span class="ink-dot" style="--c:#A3122E"></span>Đỏ</label>
+              <label class="ink"><input type="radio" name="ink" value="pink"><span class="ink-dot" style="--c:#C93478"></span>Hồng</label>
+              <label class="ink"><input type="radio" name="ink" value="blue"><span class="ink-dot" style="--c:#2E4C9A"></span>Xanh</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice lock-field">
+            <legend>Khóa thư</legend>
+            <label class="lock-toggle">
+              <input type="checkbox" name="lock" checked>
+              <img src="assets/lock/heart-lock.webp" alt="" width="34" height="32">
+              <span>Khóa lại, chỉ ai có mã mới đọc được</span>
+            </label>
+            <label class="field pin-field">
+              <span class="field-label">Mã 4 số</span>
+              <input name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••">
+              <small>Nhớ gửi mã này cho người được đọc nhé.</small>
+            </label>
+          </fieldset>
+        </div>
+      </div>
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <div class="postcard-foot">
+        <button class="text-btn dark" type="button" data-close>để sau</button>
+        <button class="seal-btn" type="submit" id="submitBtn">dán vào sổ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reader: one page enlarged -->
+  <dialog class="sheet reader" id="reader" aria-label="Đọc lời nhắn">
+    <div class="reader-card" id="readerCard"></div>
+    <button class="icon-btn reader-close" type="button" data-close aria-label="Đóng">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+    </button>
+  </dialog>
+
+  <!-- Unlock: a locked letter asks for its 4-digit code -->
+  <dialog class="sheet unlock" id="unlock" aria-labelledby="unlockTitle">
+    <form class="unlock-card" id="unlockForm" novalidate>
+      <button class="icon-btn unlock-close" type="button" data-close aria-label="Đóng">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+      </button>
+      <img class="unlock-lock" src="assets/lock/heart-lock.webp" alt="" width="150" height="140">
+      <h2 id="unlockTitle">Thư đã khóa</h2>
+      <p class="unlock-who" id="unlockWho"></p>
+      <input class="pin-input" id="unlockPin" name="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Mã 4 số">
+      <p class="form-error" id="unlockError" role="alert"></p>
+      <button class="seal-btn key-btn" type="submit" id="unlockBtn"><img src="assets/lock/key.webp" alt="" width="15" height="28">mở khóa</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
